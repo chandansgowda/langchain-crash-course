@@ -1,18 +1,19 @@
-# Chat Model Documents: https://python.langchain.com/v0.2/docs/integrations/chat/
-# OpenAI Chat Model Documents: https://python.langchain.com/v0.2/docs/integrations/chat/openai/
-
 from dotenv import load_dotenv
 from langchain_openai import ChatOpenAI
+import os
+import sys
 
-# Load environment variables from .env
 load_dotenv()
 
-# Create a ChatOpenAI model
-model = ChatOpenAI(model="gpt-4o")
+if not os.getenv("OPENAI_API_KEY"):
+    sys.exit("Missing OPENAI_API_KEY in your .env file")
 
-# Invoke the model with a message
-result = model.invoke("What is 81 divided by 9?")
-print("Full result:")
-print(result)
-print("Content only:")
+model = ChatOpenAI(
+    model="gpt-4o-mini",
+    temperature=0,
+)
+
+question = input("Ask a question: ")
+result = model.invoke(question)
+
 print(result.content)
